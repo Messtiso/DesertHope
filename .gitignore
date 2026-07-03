@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data
+data/
+*.zarr/
+*.tif
+*.tiff
+*.nc
+*.h5
+*.csv
+
+# OS / VS Code
+.vscode/
+.DS_Store

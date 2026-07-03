@@ -1,0 +1,13 @@
+xarray
+zarr
+numpy
+rasterio
+pyproj
+scikit-image
+scipy
+pandas
+streamlit
+folium
+streamlit-folium
+plotly
+Pillow
