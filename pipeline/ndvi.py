@@ -79,7 +79,7 @@ def score_pivot(ndvi_series: xr.DataArray) -> dict:
       - mean_ndvi
       - volatility
       - trend_slope  (NDVI units per year)
-      - critical_year (projected year score hits 0, or None)
+      - critical_year (projected year mean NDVI reaches 0 on the current trend, or None)
       - health_label  (Healthy / Moderate / Stressed / Critical)
     """
     values = ndvi_series.values

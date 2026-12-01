@@ -1,7 +1,7 @@
 """
 loader.py
 Loads Sentinel-2, Sentinel-1, and GeoTIFF annual data from local disk.
-All paths are configured here — edit DATA_ROOT if your drive letter changes.
+Paths are resolved from the DESERT_HOPE_DATA environment variable (default: ./data).
 """
 
 import os
@@ -11,7 +11,11 @@ import rasterio
 import numpy as np
 
 # ── Root path ──────────────────────────────────────────────────────────────────
-DATA_ROOT = Path(r"F:\OneDrive - Birkbeck, University of London\Projects\Desert Hope\data")
+# Set the DESERT_HOPE_DATA environment variable to point at your data folder.
+# Defaults to ./data in the project root.
+DATA_ROOT = Path(
+    os.environ.get("DESERT_HOPE_DATA", Path(__file__).resolve().parent.parent / "data")
+)
 
 S2_ZARR   = DATA_ROOT / "sentinel2"   / "E_saudi_arabia_aquifer" / "2017-01-01_2025-12-31" / "cube.zarr"
 S1_ZARR   = DATA_ROOT / "sentinel1_mpc" / "E_saudi_arabia_aquifer" / "2017-01-01_2025-12-31" / "cube.zarr"
