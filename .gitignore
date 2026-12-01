@@ -15,3 +15,5 @@ data/
 # OS / VS Code
 .vscode/
 .DS_Store
+# Testing
+.pytest_cache/

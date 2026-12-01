@@ -10,4 +10,4 @@ streamlit
 folium
 streamlit-folium
 plotly
-Pillow
+Pillowpytest

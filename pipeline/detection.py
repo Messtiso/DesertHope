@@ -16,8 +16,8 @@ from dataclasses import dataclass
 
 
 # ── Detection parameters (tune if needed) ─────────────────────────────────────
-MIN_RADIUS_PX  = 10    # minimum pivot radius in pixels (~1 km at 10 m res)
-MAX_RADIUS_PX  = 80    # maximum pivot radius in pixels (~8 km)
+MIN_RADIUS_PX  = 10    # minimum pivot radius in pixels (~100 m at 10 m res)
+MAX_RADIUS_PX  = 80    # maximum pivot radius in pixels (~800 m)
 HOUGH_THRESHOLD = 0.4  # fraction of circle circumference that must be detected
 MIN_NDVI_MEAN  = 0.05  # minimum mean NDVI inside circle to count as vegetation
 MAX_PIVOTS     = 200   # cap to avoid runaway detection on noisy data
@@ -86,7 +86,7 @@ def detect_pivots(
         max_radius_px: largest pivot radius to search for (pixels)
 
     Returns:
-        List of Pivot dataclasses, sorted by sustainability (highest first).
+        List of Pivot dataclasses, sorted by mean composite NDVI (highest first).
     """
     if composite is None:
         composite = build_composite_ndvi(ndvi)
